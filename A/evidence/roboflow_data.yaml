@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['pedestrians']
+
+roboflow:
+  workspace: chinmay-ranganath-ohlji
+  project: pedestrian-detection-qq0za
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/chinmay-ranganath-ohlji/pedestrian-detection-qq0za/dataset/1

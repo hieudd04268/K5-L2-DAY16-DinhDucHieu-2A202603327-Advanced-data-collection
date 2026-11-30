@@ -1,0 +1,17 @@
+{
+  "methods": [
+    {
+      "method": "baseline",
+      "hits": 1,
+      "k": 20,
+      "hit_rate_percent": 5.0
+    },
+    {
+      "method": "proposed",
+      "hits": 1,
+      "k": 20,
+      "hit_rate_percent": 5.0
+    }
+  ],
+  "delta_pp": 0.0
+}

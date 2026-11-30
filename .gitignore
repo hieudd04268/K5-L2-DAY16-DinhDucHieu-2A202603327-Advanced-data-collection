@@ -1,0 +1,10 @@
+# Ignore everything
+*
+
+# Except folder A and data
+!A/
+!A/**
+
+# Always include these
+!.gitignore
+!README.md

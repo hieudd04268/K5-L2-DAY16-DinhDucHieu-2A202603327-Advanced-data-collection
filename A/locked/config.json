@@ -1,0 +1,12 @@
+{
+  "out": "outputs",
+  "model": "yolo26n.pt",
+  "device": "cpu",
+  "conf": 0.3,
+  "imgsz": 640,
+  "small_height": 32.0,
+  "overlap": 0.2,
+  "match_iou": 0.5,
+  "ultralytics_version": "8.4.220",
+  "tile_nms_iou": 0.5
+}

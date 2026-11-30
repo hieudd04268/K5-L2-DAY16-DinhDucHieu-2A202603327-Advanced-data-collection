@@ -1,22 +1,22 @@
 {
   "schema": "day16-codex-v1",
-  "group_id": "",
+  "group_id": "DinhDucHieu-2A202603327",
   "track": "A",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
-    "pool": "",
+    "pool": "roboflow-pedestrian-detection-qq0za-v1/train (165 ảnh 224x224, coi như kho chưa gán nhãn)",
     "evaluation_unit": "image",
     "baseline": {
-      "name": "",
-      "seed": null
+      "name": "Lấy mẫu ngẫu nhiên đều (random.Random(16).sample) trên toàn bộ pool",
+      "seed": 16
     },
     "proposed": {
-      "name": "",
+      "name": "Bất đồng giữa detector trên ảnh đầy đủ và trên 4 tile phóng to (YOLO26n, SAHI-style): xếp hạng theo tổng confidence của các box person cao < 32 px chỉ xuất hiện ở tile (IoU < 0,50 với mọi box ảnh đầy đủ)",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "k": null,
-    "target_failure": ""
+    "split_rule": "Theo split gốc của Roboflow: valid (47 ảnh) = dev để chọn ngưỡng kích thước, train (165 ảnh) = pool, test (25 ảnh) không dùng. Đã kiểm không có ảnh nguồn (FudanPed/PennPed/original_size_img_N) nào xuất hiện ở hơn một split.",
+    "verification_rule": "Sau khi khóa danh sách (locked/hashes.csv, SHA-256) mới mở nhãn gốc của pool. Ảnh verified=true nếu có ít nhất một nhãn person cao < 32 px mà không khớp (IoU < 0,50) với bất kỳ dự đoán nào của YOLO26n trên ảnh đầy đủ ở conf 0,30, imgsz 640.",
+    "k": 20,
+    "target_failure": "Người nhỏ = box nhãn gốc lớp pedestrian có chiều cao < 32 px trên ảnh 224x224. Ca bỏ sót = người nhỏ đó không có dự đoán person nào của yolo26n.pt (ultralytics 8.4.220, COCO class 0, conf >= 0,30, imgsz 640, ảnh đầy đủ) với IoU >= 0,50. Ảnh có lỗi mục tiêu khi có ít nhất một ca bỏ sót."
   }
 }
